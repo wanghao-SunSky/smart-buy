@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>smart-buy · 第一性原理反消费主义算账器</title>
+  <meta name="description" content="买房vs租房30年机会成本、买车vs打车租车每日出血、2000元以上防坑验钞机——不为品牌税和营销软文多花一分冤枉钱。" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf9f6;
+      --ink: #161513;
+      --ink-2: #57534a;
+      --ink-3: #8c877c;
+      --line: #e5e0d5;
+      --line-strong: #d4cec1;
+      --red: #c43726;
+      --red-soft: #fdf1ef;
+      --green: #166e43;
+      --green-soft: #eef8f2;
+      --amber: #a8620b;
+      --amber-soft: #fef6ea;
+      --accent: #161513;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 2px rgba(22, 21, 19, 0.04), 0 8px 24px rgba(22, 21, 19, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand-mark {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .top-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .link-pill {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .link-pill:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .hero {
+      margin-bottom: 26px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 15px;
+      max-width: 720px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #ece8df;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .tab-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+    .tab-btn.active .tab-sub { color: var(--ink-2); }
+
+    /* Layout */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .grid > * { min-width: 0; }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .tabs { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      max-width: 100%;
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 24px 14px 48px; }
+      .card { padding: 16px; }
+      input[type="number"] { width: 80px; }
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Presets */
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-soft);
+      color: var(--ink-2);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 14px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+    .field label {
+      font-size: 13px;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+    .field-val {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    input[type="range"] {
+      flex: 1;
+      min-width: 0;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+    input[type="number"], input[type="text"], select {
+      width: 96px;
+      padding: 6px 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="text"], select {
+      width: 100%;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: #fff;
+    }
+
+    /* KPI Strip */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .kpis { grid-template-columns: 1fr; }
+    }
+    .kpi {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .kpi.danger {
+      background: var(--red-soft);
+      border-color: #f3cbc5;
+    }
+    .kpi.good {
+      background: var(--green-soft);
+      border-color: #c2e5d2;
+    }
+    .kpi.warn {
+      background: var(--amber-soft);
+      border-color: #f2d9b3;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-bottom: 4px;
+    }
+    .kpi-num {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi.danger .kpi-num { color: var(--red); }
+    .kpi.good .kpi-num { color: var(--green); }
+    .kpi.warn .kpi-num { color: var(--amber); }
+    .kpi-note {
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 4px;
+    }
+
+    /* Verdict Banner */
+    .verdict {
+      border-left: 3px solid var(--ink);
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .verdict.danger { border-left-color: var(--red); background: var(--red-soft); }
+    .verdict.good { border-left-color: var(--green); background: var(--green-soft); }
+    .verdict.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+
+    /* Chart */
+    .chart-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      background: #fff;
+      margin-bottom: 16px;
+    }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .leg-item { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    /* Stacked bar */
+    .stack-bar {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: #ece8df;
+      margin: 10px 0 12px;
+    }
+    .stack-seg { height: 100%; transition: width 0.2s ease; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      text-align: right;
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th {
+      color: var(--ink-3);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    .neg { color: var(--red); font-weight: 700; }
+    .pos { color: var(--green); font-weight: 700; }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hint { font-size: 12px; color: var(--ink-3); }
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .copy-btn:hover { opacity: 0.86; }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+    .footer a { color: var(--ink-2); text-decoration: none; border-bottom: 1px dashed var(--line-strong); }
+    .footer a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">smart-buy</span>
+        <span class="brand-sub">第一性原理反消费主义算账器</span>
+      </div>
+      <div class="top-links">
+        <a class="link-pill" href="https://github.com/wanghao-SunSky/smart-buy" target="_blank" rel="noreferrer">GitHub 仓库 &amp; AI Skill ↗</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>先算清真实账本，再决定掏不掏钱</h1>
+      <p>不为品牌 Logo、营销软文和隐性机会成本买单。输入你所在城市的真实数字，三秒算出买房、买车和大额消费的真实出血额。</p>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="house" type="button">
+        买房 vs 租房 · 30 年账本
+        <span class="tab-sub">利息 + 自有本金机会成本</span>
+      </button>
+      <button class="tab-btn" data-tab="car" type="button">
+        买车 vs 打车+租车
+        <span class="tab-sub">折旧 + 养车 + 每日出血</span>
+      </button>
+      <button class="tab-btn" data-tab="check" type="button">
+        ¥2,000+ 防坑验钞机
+        <span class="tab-sub">单次使用成本 + 三分类判定</span>
+      </button>
+    </nav>
+
+    <!-- PANEL 1: HOUSE -->
+    <section class="panel active" id="panel-house">
+      <div class="grid">
+        <div class="card">
+          <h2 class="card-title">房产与资金参数</h2>
+          <div class="presets" id="house-presets">
+            <button class="preset-btn active" data-preset="tier1_2" type="button">一线 400 万 · 保守 2%</button>
+            <button class="preset-btn" data-preset="tier1_45" type="button">一线 400 万 · 配置 4.5%</button>
+            <button class="preset-btn" data-preset="tier2" type="button">二线 200 万</button>
+            <button class="preset-btn" data-preset="fullcash" type="button">全款 400 万实测</button>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="h-price">房屋总价（万元）</label><span class="field-val" id="h-price-v">400 万</span></div>
+            <div class="input-row">
+              <input type="range" id="h-price-r" min="80" max="1500" step="10" value="400" />
+              <input type="number" id="h-price" min="20" max="5000" step="10" value="400" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="h-down">首付比例（%）</label><span class="field-val" id="h-down-v">15%</span></div>
+            <div class="input-row">
+              <input type="range" id="h-down-r" min="15" max="100" step="5" value="15" />
+              <input type="number" id="h-down" min="0" max="100" step="1" value="15" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="h-rate">房贷年利率（%）</label><span class="field-val" id="h-rate-v">3.05%</span></div>
+            <div class="input-row">
+              <input type="range" id="h-rate-r" min="1.5" max="6" step="0.05" value="3.05" />
+              <input type="number" id="h-rate" min="0" max="10" step="0.05" value="3.05" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="h-rent">同小区同等房源月租（元）</label><span class="field-val" id="h-rent-v">5,567 元</span></div>
+            <div class="input-row">
+              <input type="range" id="h-rent-r" min="1500" max="25000" step="100" value="5567" />
+              <input type="number" id="h-rent" min="500" max="100000" step="100" value="5567" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="h-opp">自有资金机会成本年化（%）</label><span class="field-val" id="h-opp-v">2.0%</span></div>
+            <div class="input-row">
+              <input type="range" id="h-opp-r" min="1" max="8" step="0.1" value="2.0" />
+              <input type="number" id="h-opp" min="0" max="15" step="0.1" value="2.0" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="h-grow">预期房租年涨幅（%）</label><span class="field-val" id="h-grow-v">0.0%</span></div>
+            <div class="input-row">
+              <input type="range" id="h-grow-r" min="-2" max="5" step="0.5" value="0" />
+              <input type="number" id="h-grow" min="-5" max="10" step="0.5" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">
+            <span>30 年持有成本 vs 租房对比（不赌房价涨跌）</span>
+            <span id="h-yield-badge" style="font-size:12px;color:var(--ink-2);font-weight:600;">租售比 1.67%</span>
+          </h2>
+
+          <div class="kpis">
+            <div class="kpi danger" id="h-kpi-y1">
+              <div class="kpi-label">第 1 年净差额</div>
+              <div class="kpi-num" id="h-y1">-4.86 万</div>
+              <div class="kpi-note" id="h-y1-note">买房多支出</div>
+            </div>
+            <div class="kpi danger" id="h-kpi-sum">
+              <div class="kpi-label">30 年累计净差额</div>
+              <div class="kpi-num" id="h-sum">-101.6 万</div>
+              <div class="kpi-note">未计复利差额</div>
+            </div>
+            <div class="kpi" id="h-kpi-be">
+              <div class="kpi-label">房租反超打平年份</div>
+              <div class="kpi-num" id="h-be">全程净亏</div>
+              <div class="kpi-note" id="h-be-note">第 30 年仍在亏</div>
+            </div>
+          </div>
+
+          <div class="verdict danger" id="h-verdict"></div>
+
+          <div class="chart-box">
+            <div class="chart-head">
+              <strong>年度真实支出曲线（万元/年）</strong>
+              <div class="legend">
+                <span class="leg-item"><i class="dot" style="background:var(--red)"></i>买房资金成本（利息+机会成本）</span>
+                <span class="leg-item"><i class="dot" style="background:var(--green)"></i>同房年租金</span>
+              </div>
+            </div>
+            <svg id="house-svg" viewBox="0 0 640 210" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>年份</th>
+                  <th>银行利息</th>
+                  <th>自有本金机会成本</th>
+                  <th>买房年总成本</th>
+                  <th>年租金</th>
+                  <th>当年净差额</th>
+                </tr>
+              </thead>
+              <tbody id="house-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="actions">
+            <span class="hint">注：未计入契税、中介费、装修折旧与物业大修基金（计入后买房成本更高）。</span>
+            <button class="copy-btn" data-copy="house" type="button">复制算账结论</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: CAR -->
+    <section class="panel" id="panel-car">
+      <div class="grid">
+        <div class="card">
+          <h2 class="card-title">购车与出行参数</h2>
+          <div class="presets" id="car-presets">
+            <button class="preset-btn active" data-preset="ev8" type="button">20 万纯电 · 开 8 年</button>
+            <button class="preset-btn" data-preset="ev3" type="button">20 万纯电 · 3 年换新</button>
+            <button class="preset-btn" data-preset="used8" type="button">8 万成熟二手车</button>
+            <button class="preset-btn" data-preset="lux35" type="button">35 万中高端车</button>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="c-price">裸车价（万元）</label><span class="field-val" id="c-price-v">20 万</span></div>
+            <div class="input-row">
+              <input type="range" id="c-price-r" min="5" max="80" step="1" value="20" />
+              <input type="number" id="c-price" min="2" max="200" step="1" value="20" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="c-tax">购置税率（%）</label><span class="field-val" id="c-tax-v">4.43%</span></div>
+            <div class="input-row">
+              <input type="range" id="c-tax-r" min="0" max="10" step="0.1" value="4.43" />
+              <input type="number" id="c-tax" min="0" max="15" step="0.1" value="4.43" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="c-years">计划持有年限（年）</label><span class="field-val" id="c-years-v">8 年</span></div>
+            <div class="input-row">
+              <input type="range" id="c-years-r" min="1" max="12" step="1" value="8" />
+              <input type="number" id="c-years" min="1" max="15" step="1" value="8" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="c-resale">卖出残值（万元）</label><span class="field-val" id="c-resale-v">3.0 万</span></div>
+            <div class="input-row">
+              <input type="range" id="c-resale-r" min="0" max="40" step="0.5" value="3" />
+              <input type="number" id="c-resale" min="0" max="150" step="0.5" value="3" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="c-maint">年固定养车费（保险+停车+电油保养）</label><span class="field-val" id="c-maint-v">17,000 元</span></div>
+            <div class="input-row">
+              <input type="range" id="c-maint-r" min="5000" max="40000" step="500" value="17000" />
+              <input type="number" id="c-maint" min="1000" max="100000" step="500" value="17000" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="c-opp">本金机会成本年化（%）</label><span class="field-val" id="c-opp-v">2.0%</span></div>
+            <div class="input-row">
+              <input type="range" id="c-opp-r" min="0" max="8" step="0.5" value="2" />
+              <input type="number" id="c-opp" min="0" max="15" step="0.5" value="2" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="c-taxi">替代方案：月均打车+地铁（元）</label><span class="field-val" id="c-taxi-v">1,000 元</span></div>
+            <div class="input-row">
+              <input type="range" id="c-taxi-r" min="200" max="4000" step="100" value="1000" />
+              <input type="number" id="c-taxi" min="0" max="20000" step="100" value="1000" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="c-weekend">替代方案：每年周末租好车自驾（次 × 800元）</label><span class="field-val" id="c-weekend-v">15 次</span></div>
+            <div class="input-row">
+              <input type="range" id="c-weekend-r" min="0" max="36" step="1" value="15" />
+              <input type="number" id="c-weekend" min="0" max="52" step="1" value="15" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">真实养车出血账本</h2>
+
+          <div class="kpis">
+            <div class="kpi danger">
+              <div class="kpi-label">每天睁眼先扣</div>
+              <div class="kpi-num" id="c-day">¥119</div>
+              <div class="kpi-note" id="c-month">折合 ¥3,628 / 月</div>
+            </div>
+            <div class="kpi warn">
+              <div class="kpi-label">买车真实年成本</div>
+              <div class="kpi-num" id="c-year">4.35 万</div>
+              <div class="kpi-note" id="c-landing">落地总投入 20.89 万</div>
+            </div>
+            <div class="kpi good" id="c-kpi-save">
+              <div class="kpi-label">改打车+租车每年净省</div>
+              <div class="kpi-num" id="c-save">+1.95 万</div>
+              <div class="kpi-note" id="c-alt-note">替代方案仅 2.40 万/年</div>
+            </div>
+          </div>
+
+          <div class="verdict danger" id="c-verdict"></div>
+
+          <div class="chart-box">
+            <div class="chart-head">
+              <strong>买车年成本构成拆解</strong>
+              <span id="c-share-text"></span>
+            </div>
+            <div class="stack-bar">
+              <div class="stack-seg" id="bar-dep" style="background:#c43726;width:50%"></div>
+              <div class="stack-seg" id="bar-maint" style="background:#a8620b;width:39%"></div>
+              <div class="stack-seg" id="bar-opp" style="background:#57534a;width:11%"></div>
+            </div>
+            <div class="legend" style="flex-wrap:wrap;">
+              <span class="leg-item"><i class="dot" style="background:#c43726"></i><span id="leg-dep">年折旧 2.24 万</span></span>
+              <span class="leg-item"><i class="dot" style="background:#a8620b"></i><span id="leg-maint">固定养车 1.70 万</span></span>
+              <span class="leg-item"><i class="dot" style="background:#57534a"></i><span id="leg-opp">本金机会成本 0.42 万</span></span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <span class="hint">注：未计入租牌费、重大刮蹭自费与贷款利息；若高频刚需（年超 2 万公里）买车才易摊薄。</span>
+            <button class="copy-btn" data-copy="car" type="button">复制算账结论</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: VERIFIER -->
+    <section class="panel" id="panel-check">
+      <div class="grid">
+        <div class="card">
+          <h2 class="card-title">待购大件信息</h2>
+          <div class="presets" id="chk-presets">
+            <button class="preset-btn active" data-preset="gym" type="button">5000 元健身年卡</button>
+            <button class="preset-btn" data-preset="camp" type="button">3800 元全套露营</button>
+            <button class="preset-btn" data-preset="mac" type="button">12000 元主力电脑</button>
+            <button class="preset-btn" data-preset="logo" type="button">1800 元潮牌卫衣</button>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="k-name">准备买什么</label></div>
+            <input type="text" id="k-name" value="健身房年卡" />
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="k-price">总价（含必买配件/年维护，元）</label><span class="field-val" id="k-price-v">5,000 元</span></div>
+            <div class="input-row">
+              <input type="range" id="k-price-r" min="300" max="30000" step="100" value="5000" />
+              <input type="number" id="k-price" min="1" max="500000" step="100" value="5000" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="k-uses">未来 1 年真实会用几次（诚实填）</label><span class="field-val" id="k-uses-v">8 次</span></div>
+            <div class="input-row">
+              <input type="range" id="k-uses-r" min="1" max="365" step="1" value="8" />
+              <input type="number" id="k-uses" min="1" max="1000" step="1" value="8" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="k-alt">同等体验租用 / 次卡单价（元，无则填 0）</label><span class="field-val" id="k-alt-v">60 元</span></div>
+            <div class="input-row">
+              <input type="range" id="k-alt-r" min="0" max="1000" step="10" value="60" />
+              <input type="number" id="k-alt" min="0" max="50000" step="10" value="60" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="k-cat">这笔钱属于哪一类？</label></div>
+            <select id="k-cat">
+              <option value="C" selected>C 类 · 多巴胺 / 仪式感 / 社交信号消费</option>
+              <option value="B">B 类 · 能直接帮我多赚钱的生产资料</option>
+              <option value="A">A 类 · 每天高频享受的健康与精力底盘</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">防坑验钞机判定结果</h2>
+
+          <div class="kpis">
+            <div class="kpi danger" id="k-kpi-unit">
+              <div class="kpi-label">真实单次使用成本</div>
+              <div class="kpi-num" id="k-unit">¥625</div>
+              <div class="kpi-note">总价 ÷ 年真实次数</div>
+            </div>
+            <div class="kpi warn" id="k-kpi-ratio">
+              <div class="kpi-label">对比租用 / 次卡</div>
+              <div class="kpi-num" id="k-ratio">贵 10.4x</div>
+              <div class="kpi-note" id="k-alt-total">改买次卡仅需 ¥480/年</div>
+            </div>
+            <div class="kpi" id="k-kpi-tag">
+              <div class="kpi-label">决策建议</div>
+              <div class="kpi-num" id="k-tag" style="font-size:20px;">直接劝退</div>
+              <div class="kpi-note" id="k-tag-note">先租/次卡熬过 90 天</div>
+            </div>
+          </div>
+
+          <div class="verdict danger" id="k-verdict"></div>
+
+          <div class="actions">
+            <span class="hint">铁律：前两类钱可以大方买好；第三类狠心砍掉 80%，生活质量不降反升。</span>
+            <button class="copy-btn" data-copy="check" type="button">复制判定结果</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>MIT Open Source · <a href="https://github.com/wanghao-SunSky/smart-buy" target="_blank" rel="noreferrer">wanghao-SunSky/smart-buy</a></span>
+      <span>大件靠数学算账 · 小件靠反 GEO AI Skill 穿透差评与 1688 底价</span>
+    </footer>
+  </div>
+
+  <script>
+    const fmt = (n, d = 2) => Number(n).toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmtInt = (n) => Math.round(n).toLocaleString('zh-CN');
+
+    function bindPair(id, onChange) {
+      const range = document.getElementById(id + '-r');
+      const num = document.getElementById(id);
+      if (!range || !num) return;
+      range.addEventListener('input', () => { num.value = range.value; onChange(); });
+      num.addEventListener('input', () => { range.value = num.value; onChange(); });
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // === 1. HOUSE CALCULATOR ===
+    let lastHouseSummary = '';
+    const housePresets = {
+      tier1_2: { price: 400, down: 15, rate: 3.05, rent: 5567, opp: 2.0, grow: 0 },
+      tier1_45: { price: 400, down: 15, rate: 3.05, rent: 5567, opp: 4.5, grow: 0 },
+      tier2: { price: 200, down: 20, rate: 3.05, rent: 3200, opp: 2.5, grow: 0 },
+      fullcash: { price: 400, down: 100, rate: 3.05, rent: 5567, opp: 2.0, grow: 0 },
+    };
+
+    function calcHouse() {
+      const price = Math.max(1, Number(document.getElementById('h-price').value) || 0); // 万元
+      const downPct = Math.min(100, Math.max(0, Number(document.getElementById('h-down').value) || 0));
+      const rate = Math.max(0, Number(document.getElementById('h-rate').value) || 0) / 100;
+      const monthRent = Math.max(0, Number(document.getElementById('h-rent').value) || 0);
+      const opp = Math.max(0, Number(document.getElementById('h-opp').value) || 0) / 100;
+      const grow = (Number(document.getElementById('h-grow').value) || 0) / 100;
+
+      document.getElementById('h-price-v').textContent = `${price} 万`;
+      document.getElementById('h-down-v').textContent = `${downPct}%`;
+      document.getElementById('h-rate-v').textContent = `${(rate * 100).toFixed(2)}%`;
+      document.getElementById('h-rent-v').textContent = `${fmtInt(monthRent)} 元`;
+      document.getElementById('h-opp-v').textContent = `${(opp * 100).toFixed(1)}%`;
+      document.getElementById('h-grow-v').textContent = `${(grow * 100).toFixed(1)}%`;
+
+      const years = 30;
+      const months = years * 12;
+      const downAmt = price * (downPct / 100);
+      const loan = price - downAmt;
+      const r = rate / 12;
+      const monthlyPay = loan > 0
+        ? (r === 0 ? loan / months : loan * r * Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1))
+        : 0;
+
+      let rem = loan;
+      let equity = downAmt;
+      const rows = [];
+      let totalDiff = 0;
+      let breakevenYear = null;
+
+      for (let y = 1; y <= years; y++) {
+        let yearInt = 0;
+        let yearOpp = 0;
+        for (let m = 1; m <= 12; m++) {
+          const mInt = rem * r;
+          const mPrin = loan > 0 ? Math.min(rem, monthlyPay - mInt) : 0;
+          yearInt += mInt;
+          // Equity opportunity cost averaged across month
+          yearOpp += (equity + mPrin / 2) * (opp / 12);
+          rem = Math.max(0, rem - mPrin);
+          equity += mPrin;
+        }
+        const buyCost = yearInt + yearOpp;
+        const yearRent = (monthRent * 12 / 10000) * Math.pow(1 + grow, y - 1);
+        const diff = yearRent - buyCost; // negative means buying loses money vs renting
+        totalDiff += diff;
+        if (breakevenYear === null && diff >= 0) breakevenYear = y;
+        rows.push({ y, yearInt, yearOpp, buyCost, yearRent, diff });
+      }
+
+      const grossYield = ((monthRent * 12) / (price * 10000)) * 100;
+      document.getElementById('h-yield-badge').textContent = `当前租售比 ${grossYield.toFixed(2)}% vs 机会成本 ${(opp * 100).toFixed(1)}%`;
+
+      const y1 = rows[0].diff;
+      const kpiY1 = document.getElementById('h-kpi-y1');
+      const kpiSum = document.getElementById('h-kpi-sum');
+      const kpiBe = document.getElementById('h-kpi-be');
+      const verdict = document.getElementById('h-verdict');
+
+      kpiY1.className = 'kpi ' + (y1 < 0 ? 'danger' : 'good');
+      document.getElementById('h-y1').textContent = `${y1 >= 0 ? '+' : ''}${fmt(y1, 2)} 万`;
+      document.getElementById('h-y1-note').textContent = y1 < 0 ? '首年买房比租房多亏' : '首年买房比租房更省';
+
+      kpiSum.className = 'kpi ' + (totalDiff < 0 ? 'danger' : 'good');
+      document.getElementById('h-sum').textContent = `${totalDiff >= 0 ? '+' : ''}${fmt(totalDiff, 1)} 万`;
+
+      if (breakevenYear === null) {
+        kpiBe.className = 'kpi danger';
+        document.getElementById('h-be').textContent = '30年全程亏';
+        document.getElementById('h-be-note').textContent = `第30年仍年亏 ${fmt(-rows[29].diff, 2)} 万`;
+      } else if (breakevenYear === 1) {
+        kpiBe.className = 'kpi good';
+        document.getElementById('h-be').textContent = '第 1 年即省';
+        document.getElementById('h-be-note').textContent = '租售比覆盖了资金成本';
+      } else {
+        kpiBe.className = 'kpi warn';
+        document.getElementById('h-be').textContent = `第 ${breakevenYear} 年`;
+        document.getElementById('h-be-note').textContent = `前 ${breakevenYear - 1} 年均在净亏`;
+      }
+
+      if (totalDiff < 0) {
+        verdict.className = 'verdict danger';
+        verdict.innerHTML = `<strong>账本结论：</strong>当前租售比 <strong>${grossYield.toFixed(2)}%</strong> 低于你的资金机会成本 <strong>${(opp * 100).toFixed(1)}%</strong>。不赌房价大涨的话，30 年累计买房比租房多亏约 <strong>${fmt(-totalDiff, 1)} 万元</strong>（还不算复利与税费装修）。`;
+      } else {
+        verdict.className = 'verdict good';
+        verdict.innerHTML = `<strong>账本结论：</strong>在这组租金与涨幅假设下，30 年累计买房比租房净省约 <strong>${fmt(totalDiff, 1)} 万元</strong>。仍需核实所在城市房租是否真能按 ${(grow * 100).toFixed(1)}%/年持续上涨。`;
+      }
+
+      // Table key years
+      const picks = [1, 5, 10, 20, 30];
+      document.getElementById('house-tbody').innerHTML = picks.map((yr) => {
+        const r = rows[yr - 1];
+        const cls = r.diff < 0 ? 'neg' : 'pos';
+        return `<tr>
+          <td>第 ${r.y} 年</td>
+          <td>${fmt(r.yearInt, 2)} 万</td>
+          <td>${fmt(r.yearOpp, 2)} 万</td>
+          <td>${fmt(r.buyCost, 2)} 万</td>
+          <td>${fmt(r.yearRent, 2)} 万</td>
+          <td class="${cls}">${r.diff >= 0 ? '+' : ''}${fmt(r.diff, 2)} 万</td>
+        </tr>`;
+      }).join('');
+
+      // Render SVG chart
+      renderHouseChart(rows);
+
+      lastHouseSummary = `【买房 vs 租房 30 年账本】总价 ${price}万（首付 ${downPct}%，利率 ${(rate * 100).toFixed(2)}%），月租 ${fmtInt(monthRent)}元（租售比 ${grossYield.toFixed(2)}%），机会成本 ${(opp * 100).toFixed(1)}%，房租年涨 ${(grow * 100).toFixed(1)}%：第 1 年净差额 ${y1 >= 0 ? '+' : ''}${fmt(y1, 2)}万，第 30 年净差额 ${rows[29].diff >= 0 ? '+' : ''}${fmt(rows[29].diff, 2)}万，30 年累计 ${totalDiff >= 0 ? '买房省' : '买房多亏'} ${fmt(Math.abs(totalDiff), 1)}万（未计复利）。`;
+    }
+
+    function renderHouseChart(rows) {
+      const svg = document.getElementById('house-svg');
+      const W = 640, H = 210, padL = 42, padR = 16, padT = 14, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = Math.max(1, ...rows.map((r) => Math.max(r.buyCost, r.yearRent))) * 1.12;
+
+      const x = (yr) => padL + ((yr - 1) / 29) * plotW;
+      const y = (v) => padT + plotH - (v / maxVal) * plotH;
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map((t) => {
+        const val = maxVal * t;
+        const yy = y(val);
+        return `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#ece8df" stroke-width="1" />
+                <text x="${padL - 6}" y="${yy + 4}" text-anchor="end" font-size="10.5" fill="#8c877c">${val.toFixed(1)}</text>`;
+      }).join('');
+
+      const xTicks = [1, 5, 10, 15, 20, 25, 30].map((yr) => {
+        const xx = x(yr);
+        return `<text x="${xx}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="#8c877c">第${yr}年</text>`;
+      }).join('');
+
+      const buyPath = rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${x(r.y).toFixed(1)},${y(r.buyCost).toFixed(1)}`).join(' ');
+      const rentPath = rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${x(r.y).toFixed(1)},${y(r.yearRent).toFixed(1)}`).join(' ');
+
+      const areaPath =
+        rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${x(r.y).toFixed(1)},${y(r.buyCost).toFixed(1)}`).join(' ') + ' ' +
+        rows.slice().reverse().map((r) => `L${x(r.y).toFixed(1)},${y(r.yearRent).toFixed(1)}`).join(' ') + ' Z';
+
+      svg.innerHTML = `
+        ${gridLines}
+        ${xTicks}
+        <path d="${areaPath}" fill="rgba(196, 55, 38, 0.08)" />
+        <path d="${buyPath}" fill="none" stroke="#c43726" stroke-width="2.5" stroke-linecap="round" />
+        <path d="${rentPath}" fill="none" stroke="#166e43" stroke-width="2.5" stroke-dasharray="5 3" stroke-linecap="round" />
+        <circle cx="${x(30)}" cy="${y(rows[29].buyCost)}" r="4" fill="#c43726" />
+        <circle cx="${x(30)}" cy="${y(rows[29].yearRent)}" r="4" fill="#166e43" />
+      `;
+    }
+
+    ['h-price', 'h-down', 'h-rate', 'h-rent', 'h-opp', 'h-grow'].forEach((id) => bindPair(id, calcHouse));
+    document.querySelectorAll('#house-presets .preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#house-presets .preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = housePresets[btn.dataset.preset];
+        Object.entries({ 'h-price': p.price, 'h-down': p.down, 'h-rate': p.rate, 'h-rent': p.rent, 'h-opp': p.opp, 'h-grow': p.grow })
+          .forEach(([k, v]) => { document.getElementById(k).value = v; document.getElementById(k + '-r').value = v; });
+        calcHouse();
+      });
+    });
+
+    // === 2. CAR CALCULATOR ===
+    let lastCarSummary = '';
+    const carPresets = {
+      ev8: { price: 20, tax: 4.43, years: 8, resale: 3, maint: 17000, opp: 2, taxi: 1000, weekend: 15 },
+      ev3: { price: 20, tax: 4.43, years: 3, resale: 11, maint: 17000, opp: 2, taxi: 1000, weekend: 15 },
+      used8: { price: 8, tax: 0, years: 5, resale: 3.5, maint: 15000, opp: 2, taxi: 1000, weekend: 15 },
+      lux35: { price: 35, tax: 8.85, years: 6, resale: 13, maint: 24000, opp: 3, taxi: 1200, weekend: 15 },
+    };
+
+    function calcCar() {
+      const price = Math.max(0.5, Number(document.getElementById('c-price').value) || 0);
+      const tax = Math.max(0, Number(document.getElementById('c-tax').value) || 0) / 100;
+      const years = Math.max(1, Number(document.getElementById('c-years').value) || 1);
+      const resale = Math.max(0, Number(document.getElementById('c-resale').value) || 0);
+      const maint = Math.max(0, Number(document.getElementById('c-maint').value) || 0);
+      const opp = Math.max(0, Number(document.getElementById('c-opp').value) || 0) / 100;
+      const taxi = Math.max(0, Number(document.getElementById('c-taxi').value) || 0);
+      const weekend = Math.max(0, Number(document.getElementById('c-weekend').value) || 0);
+
+      document.getElementById('c-price-v').textContent = `${price} 万`;
+      document.getElementById('c-tax-v').textContent = `${(tax * 100).toFixed(2)}%`;
+      document.getElementById('c-years-v').textContent = `${years} 年`;
+      document.getElementById('c-resale-v').textContent = `${resale} 万`;
+      document.getElementById('c-maint-v').textContent = `${fmtInt(maint)} 元`;
+      document.getElementById('c-opp-v').textContent = `${(opp * 100).toFixed(1)}%`;
+      document.getElementById('c-taxi-v').textContent = `${fmtInt(taxi)} 元`;
+      document.getElementById('c-weekend-v').textContent = `${weekend} 次`;
+
+      const landingYuan = price * 10000 * (1 + tax);
+      const depPerYear = Math.max(0, (landingYuan - resale * 10000) / years);
+      const oppPerYear = landingYuan * opp;
+      const totalYear = depPerYear + maint + oppPerYear;
+      const perDay = totalYear / 365;
+      const perMonth = totalYear / 12;
+
+      const altYear = taxi * 12 + weekend * 800;
+      const saveYear = totalYear - altYear;
+
+      document.getElementById('c-day').textContent = `¥${fmtInt(perDay)}`;
+      document.getElementById('c-month').textContent = `折合 ¥${fmtInt(perMonth)} / 月`;
+      document.getElementById('c-year').textContent = `${fmt(totalYear / 10000, 2)} 万`;
+      document.getElementById('c-landing').textContent = `落地总投入 ${fmt(landingYuan / 10000, 2)} 万`;
+
+      const kpiSave = document.getElementById('c-kpi-save');
+      kpiSave.className = 'kpi ' + (saveYear >= 0 ? 'good' : 'danger');
+      document.getElementById('c-save').textContent = `${saveYear >= 0 ? '+' : ''}${fmt(saveYear / 10000, 2)} 万`;
+      document.getElementById('c-alt-note').textContent = `替代方案约 ${fmt(altYear / 10000, 2)} 万/年`;
+
+      const pDep = totalYear > 0 ? (depPerYear / totalYear) * 100 : 0;
+      const pMaint = totalYear > 0 ? (maint / totalYear) * 100 : 0;
+      const pOpp = Math.max(0, 100 - pDep - pMaint);
+
+      document.getElementById('bar-dep').style.width = `${pDep.toFixed(1)}%`;
+      document.getElementById('bar-maint').style.width = `${pMaint.toFixed(1)}%`;
+      document.getElementById('bar-opp').style.width = `${pOpp.toFixed(1)}%`;
+      document.getElementById('c-share-text').textContent = `折旧占 ${pDep.toFixed(0)}%`;
+      document.getElementById('leg-dep').textContent = `年折旧 ${fmt(depPerYear / 10000, 2)} 万`;
+      document.getElementById('leg-maint').textContent = `固定养车 ${fmt(maint / 10000, 2)} 万`;
+      document.getElementById('leg-opp').textContent = `本金机会成本 ${fmt(oppPerYear / 10000, 2)} 万`;
+
+      const verdict = document.getElementById('c-verdict');
+      if (saveYear > 5000) {
+        verdict.className = 'verdict danger';
+        verdict.innerHTML = `<strong>账本结论：</strong>不管开不开车，每天睁眼先扣 <strong>¥${fmtInt(perDay)}</strong>（年成本 ${fmt(totalYear / 10000, 2)} 万）。改用“平时打车 + 一年 ${weekend} 次周末租好车”，每年净省 <strong>${fmt(saveYear / 10000, 2)} 万</strong>，手里还一直捏着 ${fmt(landingYuan / 10000, 1)} 万活钱。`;
+      } else {
+        verdict.className = 'verdict good';
+        verdict.innerHTML = `<strong>账本结论：</strong>你的高频出行需求已接近或超过养车成本（差额 ${fmt(saveYear / 10000, 2)} 万/年），买车具备实用性价比，可优先考虑 3–5 年成熟二手车进一步压低折旧。`;
+      }
+
+      lastCarSummary = `【买车 vs 打车租车账本】${price}万车（落地 ${fmt(landingYuan / 10000, 2)}万，开 ${years}年卖 ${resale}万），年折旧 ${fmt(depPerYear / 10000, 2)}万 + 养车 ${fmt(maint / 10000, 2)}万 + 机会成本 ${fmt(oppPerYear / 10000, 2)}万 = 真实年成本 ${fmt(totalYear / 10000, 2)}万（每天睁眼扣 ¥${fmtInt(perDay)}）。改打车+周末租车仅 ${fmt(altYear / 10000, 2)}万/年，每年${saveYear >= 0 ? '净省' : '多花'} ${fmt(Math.abs(saveYear) / 10000, 2)}万。`;
+    }
+
+    ['c-price', 'c-tax', 'c-years', 'c-resale', 'c-maint', 'c-opp', 'c-taxi', 'c-weekend'].forEach((id) => bindPair(id, calcCar));
+    document.querySelectorAll('#car-presets .preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#car-presets .preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = carPresets[btn.dataset.preset];
+        Object.entries({ 'c-price': p.price, 'c-tax': p.tax, 'c-years': p.years, 'c-resale': p.resale, 'c-maint': p.maint, 'c-opp': p.opp, 'c-taxi': p.taxi, 'c-weekend': p.weekend })
+          .forEach(([k, v]) => { document.getElementById(k).value = v; document.getElementById(k + '-r').value = v; });
+        calcCar();
+      });
+    });
+
+    // === 3. VERIFIER ===
+    let lastCheckSummary = '';
+    const chkPresets = {
+      gym: { name: '健身房年卡', price: 5000, uses: 8, alt: 60, cat: 'C' },
+      camp: { name: '全套精致露营装备', price: 3800, uses: 3, alt: 280, cat: 'C' },
+      mac: { name: '主力生产力笔记本', price: 12000, uses: 300, alt: 0, cat: 'B' },
+      logo: { name: '潮牌 Logo 卫衣', price: 1800, uses: 15, alt: 0, cat: 'C' },
+    };
+
+    function calcCheck() {
+      const name = document.getElementById('k-name').value.trim() || '这项消费';
+      const price = Math.max(1, Number(document.getElementById('k-price').value) || 0);
+      const uses = Math.max(1, Number(document.getElementById('k-uses').value) || 1);
+      const alt = Math.max(0, Number(document.getElementById('k-alt').value) || 0);
+      const cat = document.getElementById('k-cat').value;
+
+      document.getElementById('k-price-v').textContent = `${fmtInt(price)} 元`;
+      document.getElementById('k-uses-v').textContent = `${fmtInt(uses)} 次`;
+      document.getElementById('k-alt-v').textContent = alt > 0 ? `${fmtInt(alt)} 元` : '无租用替代';
+
+      const unit = price / uses;
+      const altTotal = alt * uses;
+      const ratio = alt > 0 ? unit / alt : null;
+
+      document.getElementById('k-unit').textContent = `¥${fmt(unit, unit >= 100 ? 0 : 1)}`;
+
+      const kpiUnit = document.getElementById('k-kpi-unit');
+      const kpiRatio = document.getElementById('k-kpi-ratio');
+      const kpiTag = document.getElementById('k-kpi-tag');
+      const verdict = document.getElementById('k-verdict');
+
+      if (alt > 0) {
+        document.getElementById('k-ratio').textContent = ratio > 1 ? `贵 ${ratio.toFixed(1)}x` : `省 ${((1 - ratio) * 100).toFixed(0)}%`;
+        document.getElementById('k-alt-total').textContent = `改租/次卡仅需 ¥${fmtInt(altTotal)} / 年`;
+        kpiRatio.className = 'kpi ' + (ratio > 1 ? 'danger' : 'good');
+      } else {
+        document.getElementById('k-ratio').textContent = '无租赁对比';
+        document.getElementById('k-alt-total').textContent = `按频次与属性综合判定`;
+        kpiRatio.className = 'kpi';
+      }
+
+      let decision = '';
+      let note = '';
+      let level = 'warn';
+      if (ratio !== null && ratio > 1.2) {
+        level = 'danger';
+        decision = '直接劝退';
+        note = '比租/次卡贵，绝不预付买断';
+        verdict.innerHTML = `<strong>验钞机红灯：</strong>「${name}」真实单次成本高达 <strong>¥${fmt(unit, 1)}</strong>，是直接买次卡/租用的 <strong>${ratio.toFixed(1)} 倍</strong>（改次卡一年直接省 ¥${fmtInt(price - altTotal)}）。前 90 天一律只买次卡或租用。`;
+      } else if (cat === 'C' && (unit > 80 || uses < 24)) {
+        level = 'danger';
+        decision = '砍掉或买二手';
+        note = '高吃灰多巴胺消费';
+        verdict.innerHTML = `<strong>验钞机红灯：</strong>「${name}」属于多巴胺/面子消费，且一年仅用 ${uses} 次（单次 ¥${fmt(unit, 1)}）。先去闲鱼看一眼 99 新转卖价，或者忍 72 小时再看还想不想买。`;
+      } else if (cat === 'A' || cat === 'B') {
+        level = 'good';
+        decision = '值得买好';
+        note = cat === 'A' ? '健康精力底盘' : '生产资料投资';
+        verdict.innerHTML = `<strong>验钞机绿灯：</strong>「${name}」属于${cat === 'A' ? '每天高频享受的健康精力底盘' : '直接提升产出的生产资料'}，单次成本约 <strong>¥${fmt(unit, 1)}</strong>。避开品牌溢价后，在可靠物理质量档位大方入手即可。`;
+      } else {
+        level = 'warn';
+        decision = '冷静 72 小时';
+        note = '去 1688/闲鱼比尺子';
+        verdict.innerHTML = `<strong>验钞机黄灯：</strong>「${name}」单次成本 ¥${fmt(unit, 1)} 尚可，但属于非刚需消费。建议先查 1688 同源底价和闲鱼吃灰率，确认不是纯品牌税再下手。`;
+      }
+
+      kpiUnit.className = 'kpi ' + level;
+      kpiTag.className = 'kpi ' + level;
+      verdict.className = 'verdict ' + level;
+      document.getElementById('k-tag').textContent = decision;
+      document.getElementById('k-tag-note').textContent = note;
+
+      lastCheckSummary = `【防坑验钞机】「${name}」总价 ¥${fmtInt(price)}，年真实使用 ${uses} 次，单次成本 ¥${fmt(unit, 1)}${alt > 0 ? `（租/次卡仅 ¥${alt}/次，${ratio > 1 ? '买断贵 ' + ratio.toFixed(1) + ' 倍' : '买断更省'}）` : ''} → 判定：${decision}。`;
+    }
+
+    ['k-price', 'k-uses', 'k-alt'].forEach((id) => bindPair(id, calcCheck));
+    document.getElementById('k-name').addEventListener('input', calcCheck);
+    document.getElementById('k-cat').addEventListener('change', calcCheck);
+    document.querySelectorAll('#chk-presets .preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#chk-presets .preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = chkPresets[btn.dataset.preset];
+        document.getElementById('k-name').value = p.name;
+        document.getElementById('k-cat').value = p.cat;
+        Object.entries({ 'k-price': p.price, 'k-uses': p.uses, 'k-alt': p.alt })
+          .forEach(([k, v]) => { document.getElementById(k).value = v; document.getElementById(k + '-r').value = v; });
+        calcCheck();
+      });
+    });
+
+    // Copy summary
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const map = { house: lastHouseSummary, car: lastCarSummary, check: lastCheckSummary };
+        const text = (map[btn.dataset.copy] || '') + '\n— 算账器：https://wanghao-sunsky.github.io/smart-buy/';
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = '已复制 ✓';
+          setTimeout(() => (btn.textContent = orig), 1600);
+        } catch {
+          window.prompt('复制以下结论：', text);
+        }
+      });
+    });
+
+    // Init
+    calcHouse();
+    calcCar();
+    calcCheck();
+  </script>
+</body>
+</html>
