@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>smart-buy · 文档与实战案例阅读器</title>
+  <meta name="description" content="在线阅读 smart-buy 全套文档：3分钟白话算账指南、买房买车账本、7大消费主义陷阱、小青柠&蛋白粉瘦身战绩、反GEO指南与 SKILL.md。" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf9f6;
+      --ink: #161513;
+      --ink-2: #524e45;
+      --ink-3: #8c877c;
+      --line: #e5e0d5;
+      --line-strong: #d4cec1;
+      --red: #c43726;
+      --green: #166e43;
+      --amber: #a8620b;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(22, 21, 19, 0.04), 0 8px 24px rgba(22, 21, 19, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.72;
+    }
+
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .brand-sub { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      transition: all 0.15s ease;
+    }
+    .pill:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pill.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pill.primary:hover { opacity: 0.86; }
+
+    /* Mobile picker */
+    .mobile-picker {
+      display: none;
+      padding: 12px 16px 0;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .mobile-picker select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Main Shell */
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: minmax(0, 1fr); padding: 14px 14px 48px; }
+      .sidebar { display: none; }
+      .mobile-picker { display: block; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 72px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 12px;
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+    .nav-group { margin-bottom: 14px; }
+    .nav-group:last-child { margin-bottom: 0; }
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding: 0 10px 6px;
+    }
+    .nav-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--ink-2);
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 2px;
+      transition: all 0.14s ease;
+    }
+    .nav-item:hover { background: var(--surface-soft); color: var(--ink); }
+    .nav-item.active {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+    }
+    .nav-item small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+    .nav-item.active small { color: rgba(255, 255, 255, 0.72); }
+
+    /* Article Card */
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 36px 44px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    @media (max-width: 680px) {
+      .article-card { padding: 22px 18px; }
+    }
+
+    .doc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+    .doc-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      background: #ece8df;
+      color: var(--ink);
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+    }
+    .doc-meta-actions { display: flex; gap: 8px; }
+    .mini-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-soft);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .mini-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Markdown Typography */
+    .md { max-width: 72ch; font-size: 15.5px; color: var(--ink); }
+    .md h1 {
+      font-size: clamp(22px, 3vw, 29px);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+    }
+    .md h2 {
+      font-size: 20px;
+      line-height: 1.35;
+      margin: 32px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .md h3 { font-size: 16.5px; margin: 22px 0 8px; }
+    .md h4 { font-size: 15px; margin: 16px 0 6px; color: var(--ink-2); }
+    .md p { margin: 0 0 14px; }
+    .md strong { color: #0e0d0c; font-weight: 700; }
+    .md blockquote {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border-left: 3px solid var(--ink);
+      background: var(--surface-soft);
+      border-radius: 0 8px 8px 0;
+      color: var(--ink-2);
+      font-size: 14.5px;
+    }
+    .md blockquote p:last-child { margin-bottom: 0; }
+    .md ul, .md ol { margin: 0 0 16px; padding-left: 22px; }
+    .md li { margin-bottom: 6px; }
+    .md hr { border: none; border-top: 1px solid var(--line); margin: 26px 0; }
+    .md a {
+      color: var(--red);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(196, 55, 38, 0.35);
+      font-weight: 500;
+    }
+    .md a:hover { border-bottom-color: var(--red); }
+    .md code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f1eee7;
+      padding: 2px 5px;
+      border-radius: 5px;
+      color: #2c2924;
+    }
+    .md pre {
+      background: #1d1c19;
+      color: #f4f2ec;
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 16px 0;
+    }
+    .md pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    .md .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .md table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .md th, .md td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .md th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .md tr:last-child td { border-bottom: none; }
+
+    /* Prev / Next */
+    .pager {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .pager { grid-template-columns: 1fr; }
+    }
+    .pager-btn {
+      appearance: none;
+      text-align: left;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .pager-btn:hover { border-color: var(--ink); background: #fff; }
+    .pager-btn.next { text-align: right; }
+    .pager-btn small { display: block; font-size: 11.5px; color: var(--ink-3); margin-bottom: 3px; }
+    .pager-btn strong { font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">smart-buy</span>
+        <span class="brand-sub">文档与实战案例阅读器</span>
+      </a>
+      <div class="nav-actions">
+        <a class="pill primary" href="./index.html">🧮 返回三合一算账器</a>
+        <a class="pill" href="https://github.com/wanghao-SunSky/smart-buy" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="mobile-picker">
+    <select id="mobile-select" aria-label="选择阅读文档"></select>
+  </div>
+
+  <main class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="文档目录"></aside>
+    <article class="article-card">
+      <div class="doc-meta">
+        <div class="doc-meta-left">
+          <span class="badge" id="meta-group">入门必读</span>
+          <span id="meta-file">playbook/00-how-to-read-the-math.md</span>
+        </div>
+        <div class="doc-meta-actions">
+          <button class="mini-btn" id="copy-md-btn" type="button">复制 Markdown</button>
+          <a class="mini-btn" id="github-src-link" href="#" target="_blank" rel="noreferrer">GitHub 原文 ↗</a>
+        </div>
+      </div>
+      <div class="md" id="content"></div>
+      <nav class="pager" id="pager"></nav>
+    </article>
+  </main>
+
+  <script src="./content-bundle.js"></script>
+  <script>
+    const DOCS = window.SMART_BUY_DOCS || [];
+    const REPO_BLOB = 'https://github.com/wanghao-SunSky/smart-buy/blob/main/';
+    const FILE_TO_ID = Object.fromEntries(DOCS.map((d) => [d.file.split('/').pop(), d.id]));
+
+    function esc(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderInline(raw) {
+      // Protect inline code first
+      const codes = [];
+      let s = raw.replace(/`([^`]+)`/g, (_, c) => {
+        codes.push(`<code>${esc(c)}</code>`);
+        return `\u0000CODE${codes.length - 1}\u0000`;
+      });
+      s = esc(s);
+      // Display math / simple latex formulas -> clean code badge
+      s = s.replace(/\$\$([^$]+)\$\$/g, (_, f) => `<code>${f.replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1) ÷ ($2)')}</code>`);
+      // Bold & Italic
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      // Links (rewrite internal markdown links to in-reader anchors!)
+      s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+        if (href.includes('docs/index.html') || href === 'https://wanghao-sunsky.github.io/smart-buy/') {
+          return `<a href="./index.html">${label}</a>`;
+        }
+        const basename = href.split('#')[0].split('/').pop();
+        if (FILE_TO_ID[basename]) {
+          return `<a href="#${FILE_TO_ID[basename]}" data-doc-id="${FILE_TO_ID[basename]}">${label}</a>`;
+        }
+        return `<a href="${href}" target="_blank" rel="noreferrer">${label}</a>`;
+      });
+      // Allow intentional <br> inside table cells
+      s = s.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+      s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codes[Number(idx)]);
+      return s;
+    }
+
+    function renderMarkdown(md) {
+      const lines = md.replace(/\r\n/g, '\n').split('\n');
+      const out = [];
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+
+        // Blank
+        if (/^\s*$/.test(line)) { i++; continue; }
+
+        // Fenced code block
+        if (/^```/.test(line)) {
+          const buf = [];
+          i++;
+          while (i < lines.length && !/^```/.test(lines[i])) {
+            buf.push(lines[i]);
+            i++;
+          }
+          i++;
+          out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`);
+          continue;
+        }
+
+        // Display math block
+        if (/^\s*\$\$/.test(line)) {
+          const expr = line.replace(/\$\$/g, '').trim();
+          out.push(`<blockquote><strong>公式：</strong><code>${esc(expr.replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '$1 ÷ $2'))}</code></blockquote>`);
+          i++;
+          continue;
+        }
+
+        // Horizontal rule
+        if (/^---+$/.test(line.trim())) {
+          out.push('<hr>');
+          i++;
+          continue;
+        }
+
+        // Heading
+        const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
+        if (hMatch) {
+          const lvl = hMatch[1].length;
+          out.push(`<h${lvl}>${renderInline(hMatch[2].trim())}</h${lvl}>`);
+          i++;
+          continue;
+        }
+
+        // Blockquote
+        if (/^>\s?/.test(line)) {
+          const qLines = [];
+          while (i < lines.length && /^>\s?/.test(lines[i])) {
+            qLines.push(lines[i].replace(/^>\s?/, ''));
+            i++;
+          }
+          out.push(`<blockquote>${qLines.map((l) => `<p>${renderInline(l)}</p>`).join('')}</blockquote>`);
+          continue;
+        }
+
+        // Table
+        if (line.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) {
+          const splitRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+          const headers = splitRow(line);
+          i += 2; // skip header + separator
+          const rows = [];
+          while (i < lines.length && lines[i].includes('|') && !/^\s*$/.test(lines[i])) {
+            rows.push(splitRow(lines[i]));
+            i++;
+          }
+          const thead = `<thead><tr>${headers.map((h) => `<th>${renderInline(h)}</th>`).join('')}</tr></thead>`;
+          const tbody = `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${renderInline(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+          out.push(`<div class="table-wrap"><table>${thead}${tbody}</table></div>`);
+          continue;
+        }
+
+        // Unordered / Ordered list (supports 1 level nested bullets)
+        if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
+          const isOrd = /^\s*\d+\.\s+/.test(line);
+          const tag = isOrd ? 'ol' : 'ul';
+          const items = [];
+          while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) {
+            const cur = lines[i];
+            const indent = cur.match(/^(\s*)/)[1].length;
+            const text = cur.replace(/^\s*([-*]|\d+\.)\s+/, '');
+            if (indent >= 2 && items.length > 0) {
+              items[items.length - 1].sub.push(text);
+            } else {
+              items.push({ text, sub: [] });
+            }
+            i++;
+          }
+          const liHtml = items.map((it) => {
+            const sub = it.sub.length ? `<ul>${it.sub.map((s) => `<li>${renderInline(s)}</li>`).join('')}</ul>` : '';
+            return `<li>${renderInline(it.text)}${sub}</li>`;
+          }).join('');
+          out.push(`<${tag}>${liHtml}</${tag}>`);
+          continue;
+        }
+
+        // Paragraph
+        const pLines = [];
+        while (
+          i < lines.length &&
+          !/^\s*$/.test(lines[i]) &&
+          !/^(#{1,4}\s|>\s?|```|---+$|\s*([-*]|\d+\.)\s+)/.test(lines[i]) &&
+          !(lines[i].includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1]))
+        ) {
+          pLines.push(lines[i].trim());
+          i++;
+        }
+        out.push(`<p>${renderInline(pLines.join(' '))}</p>`);
+      }
+
+      return out.join('\n');
+    }
+
+    // Build sidebar & mobile picker
+    const sidebar = document.getElementById('sidebar');
+    const mobileSelect = document.getElementById('mobile-select');
+    const groups = [];
+    for (const d of DOCS) {
+      let g = groups.find((x) => x.name === d.group);
+      if (!g) { g = { name: d.group, items: [] }; groups.push(g); }
+      g.items.push(d);
+    }
+
+    sidebar.innerHTML = groups.map((g) => `
+      <div class="nav-group">
+        <div class="nav-group-title">${esc(g.name)}</div>
+        ${g.items.map((d) => `
+          <button class="nav-item" data-doc-id="${d.id}" type="button">
+            ${esc(d.title)}
+            <small>${esc(d.subtitle)}</small>
+          </button>
+        `).join('')}
+      </div>
+    `).join('');
+
+    mobileSelect.innerHTML = groups.map((g) => `
+      <optgroup label="${esc(g.name)}">
+        ${g.items.map((d) => `<option value="${d.id}">${esc(d.title)}</option>`).join('')}
+      </optgroup>
+    `).join('');
+
+    let currentDoc = DOCS[0];
+
+    function showDoc(id, pushHash = true) {
+      const idx = DOCS.findIndex((d) => d.id === id);
+      const doc = idx >= 0 ? DOCS[idx] : DOCS[0];
+      const activeIdx = idx >= 0 ? idx : 0;
+      currentDoc = doc;
+
+      document.title = `${doc.title} · smart-buy 文档`;
+      document.getElementById('meta-group').textContent = doc.group;
+      document.getElementById('meta-file').textContent = doc.file;
+      document.getElementById('github-src-link').href = REPO_BLOB + doc.file;
+      document.getElementById('content').innerHTML = renderMarkdown(doc.markdown);
+
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.docId === doc.id);
+      });
+      mobileSelect.value = doc.id;
+
+      // Prev / Next pager
+      const prev = DOCS[activeIdx - 1];
+      const next = DOCS[activeIdx + 1];
+      document.getElementById('pager').innerHTML = `
+        <div>${prev ? `<button class="pager-btn" data-doc-id="${prev.id}" type="button"><small>← 上一篇</small><strong>${esc(prev.title)}</strong></button>` : ''}</div>
+        <div>${next ? `<button class="pager-btn next" data-doc-id="${next.id}" type="button"><small>下一篇 →</small><strong>${esc(next.title)}</strong></button>` : ''}</div>
+      `;
+
+      if (pushHash && location.hash !== '#' + doc.id) {
+        history.replaceState(null, '', '#' + doc.id);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-doc-id]');
+      if (!target) return;
+      e.preventDefault();
+      showDoc(target.dataset.docId);
+    });
+
+    mobileSelect.addEventListener('change', () => showDoc(mobileSelect.value));
+    window.addEventListener('hashchange', () => showDoc(location.hash.slice(1), false));
+
+    document.getElementById('copy-md-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('copy-md-btn');
+      try {
+        await navigator.clipboard.writeText(currentDoc.markdown);
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => (btn.textContent = '复制 Markdown'), 1500);
+      } catch {
+        window.prompt('复制原文：', currentDoc.markdown);
+      }
+    });
+
+    const initial = location.hash ? location.hash.slice(1) : (DOCS[0]?.id || 'how-to-read');
+    showDoc(initial, false);
+  </script>
+</body>
+</html>

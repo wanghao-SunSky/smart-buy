@@ -7,8 +7,8 @@
 
 <p>
   <a href="https://wanghao-sunsky.github.io/smart-buy/"><strong>🧮 在线三合一算账器 ↗</strong></a> ·
-  <a href="./playbook/00-how-to-read-the-math.md"><strong>📖 3 分钟白话看懂算账逻辑</strong></a> ·
-  <a href="./examples/consumables-downgrade-cases.md"><strong>🍋 真实账单瘦身案例</strong></a> ·
+  <a href="https://wanghao-sunsky.github.io/smart-buy/reader.html"><strong>📖 在线沉浸阅读全文 ↗</strong></a> ·
+  <a href="https://wanghao-sunsky.github.io/smart-buy/reader.html#consumables"><strong>🍋 小青柠&amp;蛋白粉瘦身案例</strong></a> ·
   <a href="./skill/SKILL.md"><strong>🤖 安装 smart-buy Skill</strong></a> ·
   <a href="./README_EN.md"><strong>English</strong></a>
 </p>
