@@ -1,33 +1,36 @@
-# smart-buy · First-Principles Anti-Consumerism & Anti-GEO Shopping Kit
+# smart-buy
 
-> **Stop paying brand tax, influencer markups, and AI-targeted marketing poison (GEO).**  
-> Math calculators for life's biggest money traps + an installable AI Agent Skill that audits real hardware flaws, factory-direct prices, and secondhand dust-collector rates before you buy.
+**First-Principles Anti-Consumerism Calculators + Anti-GEO Rational Shopping AI Agent Skill**
 
-[中文文档](./README.md) · [Interactive Calculator (GitHub Pages)](https://wanghao-sunsky.github.io/smart-buy/) · [Agent Skill (`SKILL.md`)](./skill/SKILL.md)
+> Stop losing money to hidden opportunity costs on big-ticket purchases and AI-targeted marketing spam (GEO) on everyday shopping.
+
+[中文主文档](./README.md) · [Interactive 3-in-1 Calculator](https://wanghao-sunsky.github.io/smart-buy/) · [Plain-Language Math Guide (ZH)](./playbook/00-how-to-read-the-math.md) · [Agent Skill (`SKILL.md`)](./skill/SKILL.md)
 
 ---
 
-## What's Inside
+## Why This Exists
 
-1. **Interactive 3-in-1 Reality Calculator (`docs/index.html`)**
-   - **Buy vs. Rent (30-Year Opportunity Cost)**: Shows why paying off a mortgage doesn't magically make buying cheaper when rental yield < risk-free capital yield.
-   - **Own a Car vs. Rideshare + Weekend Rental**: Breaks down real daily cost (depreciation + insurance/parking + capital opportunity cost).
-   - **Big-Ticket Bullshit Detector (¥2,000+ / $300+)**: Computes real cost-per-use against rentals/day-passes and classifies spending into Health/Energy, Productive Assets, or Dopamine/Status Tax.
-2. **Anti-GEO Rational Shopping Agent Skill (`skill/SKILL.md`)**
-   - **4-Layer Anti-GEO Defense**: Rejects SEO/GEO "Top 10" listicles, strips marketing adjectives down to raw physical specs, forces teardown/defect queries, and relies on 5 hard-to-fake truth pools (teardown videos, single-SKU negative reviews, factory-direct quotes, secondhand resale reasons, and historical price trackers).
-   - **3 Hard Gates**:
-     - *Real Review Gate*: No top pick without ≥50 verified single-SKU reviews + audited negative/follow-up reviews (catches hijacked old listings).
-     - *Junk Price-Band Circuit Breaker*: Refuses to pick the "least terrible" option when an entire price tier has structural hardware defects.
-     - *Unbundled Accounting*: Strips bundle gimmicks to expose pure brand markup.
-3. **Playbooks & Real Case Study**
-   - [`playbook/01-big-ticket-math.md`](./playbook/01-big-ticket-math.md) — Housing & car opportunity-cost math
-   - [`playbook/02-seven-traps.md`](./playbook/02-seven-traps.md) — 7 modern consumerism traps & the 10-second spending filter
-   - [`playbook/03-anti-geo-guide.md`](./playbook/03-anti-geo-guide.md) — Defending against AI marketing poisoning (GEO)
-   - [`examples/juicer-meltdown-case.md`](./examples/juicer-meltdown-case.md) — Real run catching a 20,000-review hijacked listing and triggering the circuit breaker
+1. **Big-ticket traps hide behind missing math**: Paying off a 30-year mortgage still loses money every single year if rental yield stays below risk-free capital yield; a ¥200k ($28k) EV silently drains ~¥119/day in depreciation, parking, insurance, and capital opportunity cost even while sitting parked.
+2. **Asking AI "what should I buy?" is broken by GEO**: Public "Top 10" buying guides are engineered to poison LLM search results, and e-commerce listings hijack old 20,000-review products to sell 0-review new SKUs.
+
+`smart-buy` combines:
+- **Interactive Reality Calculators (`docs/index.html`)** with inline plain-language explainers for Buy vs. Rent (30-year curve), Car vs. Rideshare+Rental, and a Big-Ticket Cost-Per-Use filter;
+- **An Installable Anti-GEO Shopping Skill (`skill/SKILL.md`)** with 4-layer anti-GEO rules, 3 hard gates (including a junk price-band circuit breaker), and a built-in Step 0 check for browser automation.
+
+## Best Paired with a Browser Skill (Playwriter / Playwright MCP)
+
+Web search alone only unlocks ~30% of `smart-buy`. To audit real single-SKU negative reviews, factory-direct quotes, teardown transcripts, and secondhand resale prices, pair `smart-buy` with:
+
+1. **Recommended — [Playwriter](https://github.com/remorses/playwriter)** (reuses your logged-in Chrome with `--patchright` stealth):
+   ```bash
+   npm install -g playwriter
+   ```
+2. **Alternative — Playwright MCP**:
+   ```bash
+   claude mcp add playwright -- npx -y @playwright/mcp@latest
+   ```
 
 ## Quick Install (`SKILL.md`)
-
-Works with **Claude Code**, **Codex**, **Cursor**, **Antigravity**, **OpenClaw**, or any LLM system prompt:
 
 ```bash
 git clone https://github.com/wanghao-SunSky/smart-buy.git
@@ -35,8 +38,7 @@ mkdir -p ~/.claude/skills/smart-buy
 cp smart-buy/skill/SKILL.md ~/.claude/skills/smart-buy/SKILL.md
 ```
 
-- **Zero-config mode**: Works out of the box with standard web search.
-- **Browser-augmented mode**: Pair with Playwright / Playwriter / Chrome MCP for read-only live auditing of single-SKU reviews, factory pricing, and secondhand listings.
+Works with **Claude Code**, **Codex**, **Cursor**, **Antigravity**, **OpenClaw**, or any LLM system prompt.
 
 ## License
 

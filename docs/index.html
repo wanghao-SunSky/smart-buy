@@ -267,6 +267,65 @@
       background: #fff;
     }
 
+    .field-help {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+    .guide-details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .guide-details summary {
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .guide-details summary::-webkit-details-marker { display: none; }
+    .guide-details summary::after {
+      content: "展开白话解释 ▾";
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .guide-details[open] summary::after { content: "收起 ▴"; }
+    .guide-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    @media (max-width: 760px) {
+      .guide-body { grid-template-columns: 1fr; }
+    }
+    .guide-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .guide-item strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
     /* KPI Strip */
     .kpis {
       display: grid;
@@ -441,7 +500,8 @@
         <span class="brand-sub">第一性原理反消费主义算账器</span>
       </div>
       <div class="top-links">
-        <a class="link-pill" href="https://github.com/wanghao-SunSky/smart-buy" target="_blank" rel="noreferrer">GitHub 仓库 &amp; AI Skill ↗</a>
+        <a class="link-pill" href="https://github.com/wanghao-SunSky/smart-buy/blob/main/playbook/00-how-to-read-the-math.md" target="_blank" rel="noreferrer">3 分钟白话教程 ↗</a>
+        <a class="link-pill" href="https://github.com/wanghao-SunSky/smart-buy" target="_blank" rel="noreferrer">GitHub &amp; AI Skill ↗</a>
       </div>
     </header>
 
@@ -467,6 +527,23 @@
 
     <!-- PANEL 1: HOUSE -->
     <section class="panel active" id="panel-house">
+      <details class="guide-details">
+        <summary>看不懂「机会成本」「租售比」？30 秒大白话秒懂为什么还清贷款也在亏</summary>
+        <div class="guide-body">
+          <div class="guide-item">
+            <strong>自有资金机会成本</strong>
+            你压进房子的首付和每月还进去的本金，本来拿去买国债（2%）或红利指数（4.5%）能稳稳生利息。买房后这部分利息没了，和给银行交利息一样都是真实成本。
+          </div>
+          <div class="guide-item">
+            <strong>租售比（年租金 ÷ 房价）</strong>
+            房子每年帮你省下的租金回报率。只要租售比（如 1.67%）打不过保守理财（2.0%），哪怕一分不借全款买，每年依然在倒贴机会成本。
+          </div>
+          <div class="guide-item">
+            <strong>怎么填自己城市的数</strong>
+            去贝壳查目标小区真实成交价 + 同户型月租 × 0.95；不碰理财填 2%，会配基金填 4.5%；近三年房租没涨就诚实填 0%。
+          </div>
+        </div>
+      </details>
       <div class="grid">
         <div class="card">
           <h2 class="card-title">房产与资金参数</h2>
@@ -515,6 +592,7 @@
               <input type="range" id="h-opp-r" min="1" max="8" step="0.1" value="2.0" />
               <input type="number" id="h-opp" min="0" max="15" step="0.1" value="2.0" />
             </div>
+            <div class="field-help">这笔钱不买房拿去理财能稳赚的年化：存国债/货基填 2.0%，配红利/宽基填 4.5%。</div>
           </div>
 
           <div class="field">
@@ -589,6 +667,23 @@
 
     <!-- PANEL 2: CAR -->
     <section class="panel" id="panel-car">
+      <details class="guide-details">
+        <summary>看不懂怎么算养车？30 秒看清“电车一公里 5 分钱”背后的最大出血口</summary>
+        <div class="guide-body">
+          <div class="guide-item">
+            <strong>隐形折旧（最大出血口）</strong>
+            纯电车电池衰减 + 智驾芯片年年换代，3 年保值率常只有 45%–55%。20 万新车开 3 年掉价 9 万，光折旧一年就烧掉 3 万+。
+          </div>
+          <div class="guide-item">
+            <strong>卖出残值去哪查</strong>
+            打开懂车帝/瓜子搜同款车 3 年前或 8 年前老款的二手标价，再乘以 0.9（车商真实收车价）填入即可。
+          </div>
+          <div class="guide-item">
+            <strong>什么时候买车真值</strong>
+            远郊通勤/带娃一年实开超 2 万公里，或直接买 3–5 年车龄的 8 万成熟二手车，让第一任车主扛完最狠折旧。
+          </div>
+        </div>
+      </details>
       <div class="grid">
         <div class="card">
           <h2 class="card-title">购车与出行参数</h2>
@@ -714,6 +809,23 @@
 
     <!-- PANEL 3: VERIFIER -->
     <section class="panel" id="panel-check">
+      <details class="guide-details">
+        <summary>怎么用「防坑验钞机」？买任何超 ¥2,000 的东西前停 10 秒</summary>
+        <div class="guide-body">
+          <div class="guide-item">
+            <strong>诚实填使用次数</strong>
+            别按“想象中自律的自己”填 100 次，按过去一年的真实惰性填（健身卡一年去 8 次 = 单次 ¥625）。
+          </div>
+          <div class="guide-item">
+            <strong>90 天试水铁律</strong>
+            新爱好（露营/网球/摄影/健身）前 3 个月一律只租、买次卡或买闲鱼二手，真熬过 90 天再买好装备。
+          </div>
+          <div class="guide-item">
+            <strong>花钱三分类</strong>
+            A 健康精力底盘、B 增收生产资料买最好的；C 多巴胺与面子消费狠心砍掉 80%。
+          </div>
+        </div>
+      </details>
       <div class="grid">
         <div class="card">
           <h2 class="card-title">待购大件信息</h2>
