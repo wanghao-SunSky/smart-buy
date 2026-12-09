@@ -75,16 +75,22 @@ cp smart-buy/skill/profile.example.md ~/.claude/skills/smart-buy/profile.md
 
 > 使用 Cursor / ChatGPT Projects？直接复制 [`skill/SKILL.md`](./skill/SKILL.md) 全文粘贴到 Project Instructions / System Prompt 即可。
 
-### 第 2 步：安装浏览器实勘拍档（强烈建议二选一）
+### 第 2 步：安装实勘拍档（强烈建议）
 
-- **方案 A（最推荐）· [Playwriter](https://github.com/remorses/playwriter)** — 直接复用你本机已登录的 Chrome（免重复登京东/淘宝/1688/闲鱼/B 站），自带 `--patchright` 反风控拟人：
+- **电商浏览器实勘（二选一）**：
+  - **方案 A（最推荐）· [Playwriter](https://github.com/remorses/playwriter)** — 直接复用你本机已登录的 Chrome（免重复登京东/淘宝/1688/闲鱼），自带 `--patchright` 反风控拟人：
+    ```bash
+    npm install -g playwriter
+    ```
+    然后在 Chrome 应用店装上 **Playwriter** 扩展并在任意标签页点亮图标即可。
+  - **方案 B（通用替代）· Playwright MCP**：
+    ```bash
+    claude mcp add playwright -- npx -y @playwright/mcp@latest
+    ```
+- **B 站拆机字幕/AI 总结/评论一键拍档（强烈推荐）· [bilibili-cli](https://github.com/jackwener/bilibili-cli)** — 一条命令直出视频字幕、官方 AI 总结与高赞课代表评论，避免浏览器抓取 B 站 Shadow DOM 评论区与 WBI 字幕接口时抓空：
   ```bash
-  npm install -g playwriter
-  ```
-  然后在 Chrome 应用店装上 **Playwriter** 扩展并在任意标签页点亮图标即可。
-- **方案 B（通用替代）· Playwright MCP**：
-  ```bash
-  claude mcp add playwright -- npx -y @playwright/mcp@latest
+  uv tool install bilibili-cli
+  bili login   # 扫码登录一次即可解锁字幕与 AI 总结
   ```
 
 ### 第 3 步：直接这样使唤 AI
